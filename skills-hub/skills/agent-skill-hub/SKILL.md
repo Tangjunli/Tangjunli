@@ -13,7 +13,7 @@ description: 从本地 SkillHub 目录（1400+ 个公开 Agent Skills）中检�
 - 每条记录包含：`name`、`provider`、`category`、`desc`、`url`、`install`（部分精选技能有）
 
 如果找不到 `data/skills.json`，先询问用户 SkillHub 仓库的本地路径，或从
-`https://github.com/Tangjunli/Tangjunli/tree/main/skills-hub` 获取。
+`https://github.com/Tangjunli/Tangjunli` 的 `skills-hub` 目录获取。
 
 ## 工作流程
 
