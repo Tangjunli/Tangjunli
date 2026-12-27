@@ -18,11 +18,43 @@ skills-hub/
 ├── assets/
 │   ├── style.css              # 视觉样式
 │   └── app.js                 # 搜索 / 筛选 / 渲染逻辑
-├── data/skills.json           # 技能目录（1,400+ 条，含分类与来源）
+├── data/
+│   ├── skills.json            # 技能目录（1,400+ 条，含分类与来源）
+│   ├── updates.json           # 最近一次更新结果与历史记录
+│   └── manual-skills.json     # 人工 / Agent 检索到的新技能（待合并）
+├── scripts/update-catalog.mjs # 拉取榜单、合并新增、生成更新记录
 ├── bin/skillhub.mjs           # 命令行检索工具
 ├── skills/agent-skill-hub/    # 可安装的 Skill：让 AI 帮你选技能
 └── package.json
 ```
+
+## 每天自动更新
+
+定时任务每天 12:00（Asia/Shanghai）执行：
+
+```bash
+node scripts/update-catalog.mjs
+```
+
+脚本会拉取 VoltAgent 榜单与 `anthropics/skills` 官方仓库，按名称去重后把新技能合并进目录，
+同时写入 `data/updates.json`（新增列表 + 近 30 天更新历史），站点「新技能速递」据此渲染。
+
+如果当天在网页上发现了榜单之外的新技能，按以下格式写入 `data/manual-skills.json` 后再运行脚本：
+
+```json
+[
+  {
+    "name": "owner/skill-name",
+    "provider": "团队或作者",
+    "category": "dev",
+    "desc": "一句话说明它能做什么",
+    "url": "https://github.com/owner/repo/tree/main/skills/skill-name",
+    "install": "npx skills add owner/repo --skill skill-name -g"
+  }
+]
+```
+
+更新完成后提交并推送仓库、重新部署站点即可。
 
 ## 本地运行
 

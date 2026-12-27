@@ -96,6 +96,92 @@ function renderProviders() {
   sel.innerHTML = opts.join('');
 }
 
+function renderTeams() {
+  const wall = $('teamWall');
+  wall.innerHTML = state.data.providers
+    .slice(0, 18)
+    .map(
+      (p) => `<button class="team-chip" type="button" data-provider="${esc(p.name)}">${esc(p.name)}<em>${p.count}</em></button>`
+    )
+    .join('');
+}
+
+async function renderUpdates() {
+  const badge = $('freshBadge');
+  const grid = $('freshGrid');
+  const hist = $('freshHistory');
+  try {
+    const res = await fetch('data/updates.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    const u = await res.json();
+    const added = u.added || [];
+    badge.textContent = added.length
+      ? `本次新增 ${added.length} 个 · 总计 ${formatNum(u.total)}`
+      : `已是最新 · 总计 ${formatNum(u.total)}`;
+
+    if (added.length) {
+      grid.innerHTML = added
+        .slice(0, 6)
+        .map(
+          (s) => `
+          <article class="fresh-card">
+            <div class="fresh-meta-row">
+              <span>${esc(s.provider)}</span>
+              <span class="skill-cat">${esc(catLabel(s.category))}</span>
+            </div>
+            <h3>${esc(s.name)}</h3>
+            <p>${esc(s.desc || '暂无描述，点击来源查看详情。')}</p>
+            <a class="skill-link" href="${esc(s.url)}" target="_blank" rel="noopener">查看来源 →</a>
+          </article>`
+        )
+        .join('');
+    } else {
+      grid.innerHTML = `
+        <div class="fresh-empty">
+          <span>今天还没有新的公开技能进入榜单，目录保持 <strong>${formatNum(u.total)}</strong> 个。明天 12:00 继续检索。</span>
+          <button class="btn btn-ghost btn-sm" type="button" data-q="skill-creator">先看看技能创建器</button>
+        </div>`;
+    }
+
+    const history = (u.history || []).slice(0, 5);
+    hist.innerHTML = history.length
+      ? `<div class="history-item" style="color:var(--muted)"><span class="history-date">更新日期</span><span class="history-delta">新增</span><span>示例</span></div>` +
+        history
+          .map(
+            (h) => `
+        <div class="history-item">
+          <span class="history-date">${esc(h.date)}</span>
+          <span class="history-delta">+${h.added}</span>
+          <span class="history-names">${esc((h.names || []).join(' · '))}</span>
+        </div>`
+          )
+          .join('')
+      : '';
+  } catch {
+    badge.textContent = '更新数据暂不可用';
+    grid.innerHTML = '';
+  }
+}
+
+function goSearch(q) {
+  state.query = q;
+  state.cat = 'all';
+  state.shown = PAGE_SIZE;
+  $('search').value = q;
+  [...$('catChips').children].forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === 'all')));
+  renderGrid();
+  $('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function goProvider(name) {
+  state.provider = name;
+  state.shown = PAGE_SIZE;
+  $('providerSelect').value = name;
+  renderGrid();
+  $('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+
 function renderFeatured() {
   const grid = $('featuredGrid');
   const picks = state.skills.filter((s) => s.featured);
@@ -233,6 +319,24 @@ function bind() {
 
   $('resetBtn').addEventListener('click', resetFilters);
 
+  document.addEventListener('click', (e) => {
+    const hot = e.target.closest('[data-q]');
+    if (hot) {
+      goSearch(hot.dataset.q);
+      return;
+    }
+    const team = e.target.closest('#teamWall [data-provider]');
+    if (team) goProvider(team.dataset.provider);
+  });
+
+  $('shareBtn').addEventListener('click', () => {
+    const url = `${location.origin}${location.pathname}`;
+    copyText(
+      `SkillHub：${formatNum(state.data.total)} 个 Agent Skills 一站逛完，复制一条命令就能装进 AI —— ${url}`,
+      '分享文案已复制'
+    );
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && document.activeElement !== $('search')) {
       e.preventDefault();
@@ -271,8 +375,10 @@ async function init() {
   renderChips();
   renderProviders();
   renderFeatured();
+  renderTeams();
   bind();
   renderGrid();
+  renderUpdates();
 }
 
 init();
