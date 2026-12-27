@@ -1,0 +1,13 @@
+{
+  "name": "skillhub",
+  "version": "1.0.0",
+  "description": "全网 Agent Skills 聚合站：可浏览的技能导航 + 可安装的技能库",
+  "type": "module",
+  "bin": { "skillhub": "./bin/skillhub.mjs" },
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "start": "python3 -m http.server 4173"
+  },
+  "keywords": ["agent-skills", "claude-code", "codex", "cursor", "skill", "catalog"],
+  "license": "MIT"
+}
