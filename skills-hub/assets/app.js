@@ -44,6 +44,163 @@ function formatNum(n) {
   return n.toLocaleString('en-US');
 }
 
+/* ---------- one-click install ---------- */
+const repoCache = new Map();
+const skillIndex = new Map();
+let installSeq = 0;
+
+function parseRepo(skill) {
+  const u = skill.url || '';
+  let m = u.match(/^https:\/\/github\.com\/([^\/]+)\/([^\/#?]+)/);
+  if (m) return { owner: m[1], repo: m[2].replace(/\.git$/, '') };
+  m = u.match(/^https:\/\/officialskills\.sh\/([^\/]+)\/([^\/]+)\//);
+  if (m) return { owner: m[1], repo: m[2] };
+  return null;
+}
+
+async function verifyRepo(owner, repo) {
+  const key = `${owner}/${repo}`.toLowerCase();
+  if (repoCache.has(key)) return repoCache.get(key);
+  const task = (async () => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 9000);
+    let apiReason = '';
+    try {
+      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+        signal: ctrl.signal,
+        headers: { Accept: 'application/vnd.github+json' },
+      });
+      if (res.ok) {
+        const d = await res.json();
+        return {
+          ok: true,
+          via: 'api',
+          fullName: d.full_name,
+          stars: d.stargazers_count,
+          pushedAt: (d.pushed_at || '').slice(0, 10),
+          branch: d.default_branch,
+        };
+      }
+      if (res.status === 404) return { ok: false, reason: 'GitHub 上找不到这个仓库，可能已改名或转为私有。' };
+      apiReason = res.status === 403 ? 'GitHub 接口限流' : `GitHub 接口返回 ${res.status}`;
+    } catch {
+      apiReason = 'GitHub 接口请求失败';
+    } finally {
+      clearTimeout(timer);
+    }
+
+    // 接口不可用时，改用 raw 内容探测仓库是否真实可达
+    const rawCtrl = new AbortController();
+    const rawTimer = setTimeout(() => rawCtrl.abort(), 8000);
+    try {
+      for (const file of ['README.md', 'SKILL.md']) {
+        const res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/HEAD/${file}`, { signal: rawCtrl.signal });
+        if (res.ok) return { ok: true, via: 'raw', fullName: `${owner}/${repo}` };
+      }
+      return { ok: false, reason: `${apiReason}，且未能取到仓库内容，请打开来源确认。` };
+    } catch {
+      return { ok: false, reason: `${apiReason}，网络请求也失败了，稍后再试。` };
+    } finally {
+      clearTimeout(rawTimer);
+    }
+  })();
+  repoCache.set(key, task);
+  return task;
+}
+
+function fmtStars(n) {
+  if (typeof n !== 'number') return '';
+  if (n < 1000) return String(n);
+  return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+}
+
+function closeInstall() {
+  installSeq++;
+  $('installModal').hidden = true;
+  document.body.classList.remove('modal-open');
+}
+
+async function openInstall(skillId) {
+  const skill = skillIndex.get(skillId);
+  if (!skill) return;
+
+  const seq = ++installSeq;
+  const body = $('installBody');
+  $('installTitle').textContent = skill.name;
+  $('installSub').textContent = `${skill.provider} · ${catLabel(skill.category)}`;
+  body.innerHTML = '<div class="install-loading"><span class="spinner" aria-hidden="true"></span>正在通过浏览器校验来源仓库…</div>';
+  $('installModal').hidden = false;
+  document.body.classList.add('modal-open');
+
+  const repo = parseRepo(skill);
+  const verified = repo ? await verifyRepo(repo.owner, repo.repo) : null;
+  if (seq !== installSeq) return;
+
+  let status = '';
+  if (skill.install) {
+    const meta =
+      verified && verified.ok
+        ? `${esc(verified.fullName)} · ★ ${fmtStars(verified.stars)} · 最近推送 ${esc(verified.pushedAt)}`
+        : '安装命令由站点精选收录，本次在线校验未取到仓库信息。';
+    status = `<div class="install-status ok">
+      <span class="install-badge ok">精选收录</span>
+      <span class="install-meta">${meta}</span>
+    </div>`;
+  } else if (verified && verified.ok) {
+    const meta =
+      verified.via === 'api'
+        ? `${esc(verified.fullName)} · ★ ${fmtStars(verified.stars)} · 默认分支 ${esc(verified.branch)} · 最近推送 ${esc(verified.pushedAt)}`
+        : `${esc(verified.fullName)} · 已取到仓库内容（接口限流，未取到星标数据）`;
+    status = `<div class="install-status ok">
+      <span class="install-badge ok">来源已确认</span>
+      <span class="install-meta">${meta}</span>
+    </div>`;
+  } else if (verified) {
+    status = `<div class="install-status warn">
+      <span class="install-badge warn">未完成校验</span>
+      <span class="install-meta">${esc(verified.reason)}</span>
+    </div>`;
+  } else {
+    status = `<div class="install-status warn">
+      <span class="install-badge warn">无仓库地址</span>
+      <span class="install-meta">这条索引只提供来源页面，没有可直接安装的 GitHub 仓库。</span>
+    </div>`;
+  }
+
+  const cmd = skill.install || (verified && verified.ok ? `npx skills add ${verified.fullName} --skill ${skill.skill} -g` : '');
+
+  if (cmd) {
+    body.innerHTML =
+      status +
+      `<div class="install-code">
+        <pre><code>${esc(cmd)}</code></pre>
+        <button class="copy" type="button" data-copy="${esc(cmd)}" data-msg="安装命令已复制">复制</button>
+      </div>
+      <ol class="install-steps">
+        <li>命令已自动复制到剪贴板</li>
+        <li>打开终端（macOS Terminal / Windows PowerShell）</li>
+        <li>粘贴并回车，等待 <code>skills</code> CLI 完成安装</li>
+        <li>重启 Claude Code、Codex、Cursor 等客户端，下次描述任务时它会自动调用</li>
+      </ol>
+      <div class="install-foot">
+        <a class="install-link" href="${esc(skill.url)}" target="_blank" rel="noopener">打开来源 →</a>
+        <span class="install-note">安装前建议先读一遍 SKILL.md</span>
+      </div>`;
+    copyText(cmd, '安装命令已复制，去终端粘贴即可');
+  } else {
+    body.innerHTML =
+      status +
+      `<div class="install-fallback">
+        <p>这个条目没有可在线校验的安装入口，本站不会给出未经确认的安装参数。</p>
+        <p>打开来源页按 README 安装，或把链接交给 AI，让它读完文档后帮你装。</p>
+      </div>
+      <div class="install-foot">
+        <a class="install-link" href="${esc(skill.url)}" target="_blank" rel="noopener">打开来源 →</a>
+        <button class="icon-btn" type="button" data-copy="${esc(skill.url)}" data-msg="来源链接已复制">复制来源链接</button>
+      </div>`;
+  }
+}
+
 function catLabel(slug) {
   const c = state.data.categories.find((x) => x.slug === slug);
   return c ? c.label : slug;
@@ -198,7 +355,7 @@ function renderFeatured() {
         <div class="pick-foot">
           <span>${esc(s.provider)}</span>
           <span style="display:flex;gap:6px">
-            <button class="icon-btn" type="button" data-copy="${esc(s.install || s.url)}" data-msg="安装命令已复制">安装</button>
+            <button class="icon-btn icon-btn-accent" type="button" data-install="${esc(s.id)}">一键安装</button>
             <a class="icon-btn" href="${esc(s.url)}" target="_blank" rel="noopener">源码</a>
           </span>
         </div>
@@ -265,7 +422,7 @@ function renderGrid() {
         <h3>${esc(s.name)}</h3>
         <p>${esc(s.desc || '暂无描述，点击右侧查看来源。')}</p>
         <div class="skill-actions">
-          <button class="icon-btn" type="button" data-copy="${esc(s.install || s.url)}" data-msg="${s.install ? '安装命令已复制' : '来源链接已复制'}">${s.install ? '复制安装命令' : '复制链接'}</button>
+          <button class="icon-btn icon-btn-accent" type="button" data-install="${esc(s.id)}">一键安装</button>
           <a class="skill-link" href="${esc(s.url)}" target="_blank" rel="noopener">查看来源 →</a>
         </div>
       </article>`
@@ -342,10 +499,22 @@ function bind() {
       e.preventDefault();
       $('search').focus();
     }
+    if (e.key === 'Escape' && !$('installModal').hidden) closeInstall();
+  });
+
+  $('installModal').addEventListener('click', (e) => {
+    if (e.target.closest('[data-close-install]')) closeInstall();
   });
 
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('#skillGrid [data-copy], #install [data-copy]');
+    const installBtn = e.target.closest('[data-install]');
+    if (!installBtn) return;
+    e.preventDefault();
+    openInstall(installBtn.dataset.install);
+  });
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('#skillGrid [data-copy], #install [data-copy], #installModal [data-copy]');
     if (!btn) return;
     copyText(btn.dataset.copy, btn.dataset.msg || '已复制');
     if (btn.classList.contains('copy')) {
@@ -371,6 +540,7 @@ async function init() {
   }
 
   state.skills = state.data.skills;
+  state.skills.forEach((s) => skillIndex.set(s.id, s));
   renderStats();
   renderChips();
   renderProviders();

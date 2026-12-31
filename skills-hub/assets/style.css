@@ -1005,3 +1005,207 @@ select:focus-visible { outline: 2px solid rgba(139, 107, 255, 0.6); outline-offs
   .safety { flex-direction: column; gap: 6px; }
   .footer-inner { flex-direction: column; }
 }
+
+/* ---------- one-click install ---------- */
+body.modal-open { overflow: hidden; }
+
+.icon-btn-accent {
+  color: #cfc4ff;
+  border-color: rgba(139, 107, 255, 0.42);
+  background: rgba(139, 107, 255, 0.13);
+}
+
+.icon-btn-accent:hover {
+  color: #fff;
+  border-color: rgba(139, 107, 255, 0.75);
+  background: rgba(139, 107, 255, 0.26);
+}
+
+.install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.install-modal[hidden] { display: none; }
+
+.install-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 5, 9, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.install-dialog {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: min(86vh, 760px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, #101322, #0b0d16);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 26px 26px 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.62);
+  animation: install-in 0.18s ease;
+}
+
+@keyframes install-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+.install-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.install-close:hover { color: var(--text); border-color: var(--line-strong); background: var(--panel-strong); }
+
+.install-kicker {
+  display: inline-block;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.install-head h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+
+.install-sub { margin: 0 0 16px; font-size: 12.5px; color: var(--muted); }
+
+.install-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 18px 0;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-top-color: var(--accent);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.install-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.install-status.ok {
+  border: 1px solid rgba(74, 212, 201, 0.32);
+  background: rgba(74, 212, 201, 0.08);
+}
+
+.install-status.warn {
+  border: 1px solid rgba(255, 138, 92, 0.3);
+  background: rgba(255, 138, 92, 0.07);
+}
+
+.install-badge {
+  flex: none;
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+.install-badge.ok { color: #8ef0c9; background: rgba(74, 212, 201, 0.16); }
+.install-badge.warn { color: #ffb392; background: rgba(255, 138, 92, 0.16); }
+
+.install-meta { color: var(--muted); word-break: break-word; }
+.install-status.ok .install-meta { color: #b8d8d2; }
+
+.install-code {
+  position: relative;
+  background: #05060a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px 74px 15px 14px;
+  margin-bottom: 14px;
+}
+
+.install-code pre { margin: 0; overflow-x: auto; }
+
+.install-code code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: #b9f5e6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.install-steps {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.install-steps li { margin-bottom: 5px; }
+
+.install-steps code {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #cfc9f5;
+}
+
+.install-fallback { font-size: 12.8px; color: var(--muted); margin-bottom: 14px; }
+.install-fallback p { margin: 0 0 6px; }
+
+.install-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.install-link { font-size: 12.5px; color: var(--accent); }
+.install-link:hover { color: #b6a4ff; }
+
+.install-note { font-size: 11.5px; color: var(--dim); margin-left: auto; }
+
+@media (max-width: 640px) {
+  .install-dialog { padding: 22px 18px 18px; }
+  .install-code { padding-right: 14px; padding-top: 34px; }
+  .install-code .copy { top: 8px; right: 8px; }
+  .install-note { margin-left: 0; }
+  .install-foot { flex-wrap: wrap; }
+}

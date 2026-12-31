@@ -201,6 +201,7 @@
         <span class="step">01</span>
         <h3>skills CLI（推荐）</h3>
         <p>一行命令从任意 GitHub 仓库安装，支持指定技能和多个 AI 客户端。</p>
+        <p class="hint" style="margin-bottom:10px">在下方技能库里点任意卡片的「一键安装」，浏览器会先校验来源仓库，再自动备好命令。</p>
         <div class="code-block">
           <button class="copy" type="button" data-copy="npx skills add anthropics/skills --skill pdf -g">复制</button>
           <pre><code>npx skills add anthropics/skills \
@@ -348,6 +349,19 @@ cp -r skills/skills/pdf ~/.claude/skills/</code></pre>
   </div>
   <div class="wrap footer-note">Built with vanilla HTML / CSS / JS · 数据更新于 <span id="updatedDate2">—</span></div>
 </footer>
+
+<div class="install-modal" id="installModal" hidden>
+  <div class="install-backdrop" data-close-install></div>
+  <div class="install-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button class="install-close" type="button" data-close-install aria-label="关闭">×</button>
+    <div class="install-head">
+      <span class="install-kicker">一键安装 · 浏览器校验来源</span>
+      <h3 id="installTitle">—</h3>
+      <p class="install-sub" id="installSub">—</p>
+    </div>
+    <div id="installBody"></div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/app.js"></script>
