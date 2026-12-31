@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SkillHub · 全网 Agent Skills 聚合站</title>
+<meta name="description" content="整合全网 1400+ 个 AI Agent Skills（SKILL.md）：按场景分类、可搜索、附安装命令与来源链接。兼容 Claude Code、Codex、Cursor、Gemini CLI 等。" />
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c5cff'/%3E%3Cpath d='M30 62c0 8 9 14 20 14s20-5 20-13-8-11-20-13-20-5-20-13 9-13 20-13 20 6 20 14' stroke='white' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">S</span>
+      <span class="brand-text">Skill<span>Hub</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#scenes">场景</a>
+      <a href="#featured">精选</a>
+      <a href="#fresh">新品</a>
+      <a href="#catalog">技能库</a>
+      <a href="#install">安装</a>
+    </nav>
+    <a class="gh-btn" href="https://github.com/Tangjunli/Tangjunli" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-badge"><span class="dot"></span> 每天 12:00 自动检索新增技能 · 数据更新于 <span id="updatedDate">—</span></div>
+    <h1>全网 Agent Skills<br /><span class="grad">一次整合，随取随用</span></h1>
+    <p class="hero-sub">
+      把散落在各个仓库、官方团队与社区里的 <strong>SKILL.md</strong> 技能收集到一处：
+      按场景分类、可全文搜索、附来源链接与一条命令即可安装。
+      兼容 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot 等。
+    </p>
+    <div class="hot-row">
+      <span class="hot-label">大家正在找</span>
+      <button class="hot" type="button" data-q="pptx">做 PPT</button>
+      <button class="hot" type="button" data-q="pdf">PDF 处理</button>
+      <button class="hot" type="button" data-q="copywriting">写文案</button>
+      <button class="hot" type="button" data-q="review">代码审查</button>
+      <button class="hot" type="button" data-q="remotion">做视频</button>
+      <button class="hot" type="button" data-q="mcp">搭 MCP</button>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#catalog">浏览技能库</a>
+      <a class="btn btn-ghost" href="#fresh">今天新增了什么</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">—</b><span>收录技能</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><b id="statProviders">—</b><span>来源团队 / 作者</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><b id="statCats">—</b><span>场景分类</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><b>1 条</b><span>命令即可安装</span></div>
+    </div>
+  </section>
+
+  <section id="scenes" class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">START FROM A TASK</p>
+        <h2>从场景出发，30 秒找到能用的技能</h2>
+        <p class="section-sub">不用先研究目录。点一个你手头的活儿，直接看对应的技能与安装命令。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      <button class="scene" type="button" data-q="pptx">
+        <span class="scene-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9h5M8 12h3"/></svg></span>
+        <h3>做 PPT / 文档</h3>
+        <p>生成演示文稿、Word、表格与 PDF，套用统一主题。</p>
+        <span class="scene-tags">pptx · docx · pdf · theme-factory</span>
+      </button>
+      <button class="scene" type="button" data-q="copywriting">
+        <span class="scene-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span>
+        <h3>写文案 / 做营销</h3>
+        <p>落地页、定价页、邮件与社媒文案，附带改写去 AI 味。</p>
+        <span class="scene-tags">copywriting · zero-slop · seo</span>
+      </button>
+      <button class="scene" type="button" data-q="review">
+        <span class="scene-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>审查代码 / 安全</h3>
+        <p>合并前审查、diff 安全评估、Web 质量与漏洞检查。</p>
+        <span class="scene-tags">review · differential-review · web-quality-audit</span>
+      </button>
+      <button class="scene" type="button" data-q="remotion">
+        <span class="scene-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/></svg></span>
+        <h3>做视频 / 海报</h3>
+        <p>用代码渲染视频、生成海报与视觉素材，接图像模型。</p>
+        <span class="scene-tags">remotion · canvas-design · run-models</span>
+      </button>
+      <button class="scene" type="button" data-q="mcp">
+        <span class="scene-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 0 1-10 0Z"/><path d="M12 17v4"/></svg></span>
+        <h3>接 API / 搭 MCP</h3>
+        <p>把外部服务接进 AI：MCP Server、SDK 与鉴权。</p>
+        <span class="scene-tags">mcp-builder · auth · api</span>
+      </button>
+      <button class="scene" type="button" data-q="n8n">
+        <span class="scene-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h3l3-4.5h3M10.5 12l3 4.5h3"/></svg></span>
+        <h3>自动化 / 工作流</h3>
+        <p>n8n、Webhook、定时任务与多步骤流程编排。</p>
+        <span class="scene-tags">n8n-workflow-patterns · automation</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="featured" class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">EDITOR'S PICKS</p>
+        <h2>精选推荐 · 先装这 23 个</h2>
+        <p class="section-sub">来自 Anthropic 官方与社区长期好评的技能，覆盖文档、设计、审查、研究、视频与工作流。</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="featuredToggle" type="button" aria-expanded="false">展开全部 23 个</button>
+    </div>
+    <div class="featured-grid" id="featuredGrid"></div>
+  </section>
+
+  <section id="fresh" class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">NEW ARRIVALS</p>
+        <h2>新技能速递</h2>
+        <p class="section-sub">每天 12:00 自动检索公开榜单与官方仓库，把新出现的技能补进目录，并留下更新记录。</p>
+      </div>
+      <div class="fresh-badge" id="freshBadge">加载中…</div>
+    </div>
+    <div class="fresh-grid" id="freshGrid"></div>
+    <div class="fresh-history" id="freshHistory"></div>
+  </section>
+
+  <section id="catalog" class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">FULL CATALOG</p>
+        <h2>全部技能库</h2>
+        <p class="section-sub">按关键词、分类或来源团队筛选；点击卡片可直达原始仓库，复制安装命令即可使用。</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+        <input id="search" type="search" placeholder="搜索技能名、用途或来源，例如 pdf / poster / security…" autocomplete="off" aria-label="搜索技能" />
+        <kbd>/</kbd>
+      </div>
+      <select id="providerSelect" aria-label="按来源筛选"></select>
+      <select id="sortSelect" aria-label="排序方式">
+        <option value="default">默认排序</option>
+        <option value="name">名称 A → Z</option>
+        <option value="provider">按来源聚合</option>
+      </select>
+    </div>
+
+    <div class="chips" id="catChips" role="group" aria-label="分类筛选"></div>
+
+    <div class="catalog-meta">
+      <span id="resultCount">加载中…</span>
+      <button class="link-btn" id="resetBtn" type="button" hidden>清除筛选</button>
+    </div>
+
+    <div class="skill-grid" id="skillGrid" aria-live="polite"></div>
+    <div class="empty" id="empty" hidden>
+      <p>没有匹配的技能 🥲</p>
+      <span>换个关键词，或试试清除筛选条件。</span>
+    </div>
+    <div class="load-more-wrap">
+      <button class="btn btn-ghost" id="loadMore" type="button" hidden>加载更多</button>
+    </div>
+  </section>
+
+  <section id="teams" class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">TEAMS BEHIND THE SKILLS</p>
+        <h2>来源团队墙</h2>
+        <p class="section-sub">官方团队维护的技能更贴近工具本身的最佳实践。点一下团队名，只看他们的作品。</p>
+      </div>
+    </div>
+    <div class="team-wall" id="teamWall"></div>
+  </section>
+
+  <section id="install" class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">GET STARTED</p>
+        <h2>三种安装方式</h2>
+        <p class="section-sub">Skill 就是一个包含 SKILL.md 的文件夹。装好后，AI 会在需要时自动调用它。</p>
+      </div>
+    </div>
+    <div class="install-grid">
+      <article class="install-card">
+        <span class="step">01</span>
+        <h3>skills CLI（推荐）</h3>
+        <p>一行命令从任意 GitHub 仓库安装，支持指定技能和多个 AI 客户端。</p>
+        <div class="code-block">
+          <button class="copy" type="button" data-copy="npx skills add anthropics/skills --skill pdf -g">复制</button>
+          <pre><code>npx skills add anthropics/skills \
+  --skill pdf -g</code></pre>
+        </div>
+        <p class="hint">加上 <code>-a codex</code> / <code>-a cursor</code> 可指定客户端；<code>--list</code> 先看仓库里有什么。</p>
+      </article>
+      <article class="install-card">
+        <span class="step">02</span>
+        <h3>手动放进目录</h3>
+        <p>克隆仓库，把技能文件夹复制到对应客户端的 skills 目录。</p>
+        <div class="code-block">
+          <button class="copy" type="button" data-copy="git clone https://github.com/anthropics/skills.git && cp -r skills/skills/pdf ~/.claude/skills/">复制</button>
+          <pre><code>git clone https://github.com/anthropics/skills.git
+cp -r skills/skills/pdf ~/.claude/skills/</code></pre>
+        </div>
+        <p class="hint">项目内使用放 <code>.claude/skills/</code>，全局使用放 <code>~/.claude/skills/</code>。</p>
+      </article>
+      <article class="install-card">
+        <span class="step">03</span>
+        <h3>让 AI 自己装</h3>
+        <p>把技能仓库链接丢给 AI，让它读 README、说明依赖并为你安装。</p>
+        <div class="code-block">
+          <button class="copy" type="button" data-copy="读一下这个 skill 仓库和 README，告诉我它做什么、需要什么，然后帮我安装：">复制</button>
+          <pre><code>读一下这个 skill 仓库和 README，
+告诉我它做什么、需要什么，
+然后帮我安装：&lt;粘贴 GitHub 链接&gt;</code></pre>
+        </div>
+        <p class="hint">安装前先看 SKILL.md 和脚本，确认没有你不理解的权限或网络请求。</p>
+      </article>
+    </div>
+    <div class="safety">
+      <strong>安全提示</strong>
+      <p>本站是索引与推荐，不是安全审计。技能可能执行代码、发起网络请求，也可能在其作者更新后改变行为。请优先选择官方团队维护的技能，并在安装前阅读 SKILL.md。</p>
+    </div>
+  </section>
+
+  <section id="faq" class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>第一次来？先看这几个问题</h2>
+        <p class="section-sub">技能是什么、安不安全、怎么选、会不会自动更新，一次说清。</p>
+      </div>
+    </div>
+    <div class="faq-grid">
+      <details open>
+        <summary>Skill 到底是什么？和插件、MCP 有什么区别？</summary>
+        <p>一个 Skill 就是一个含 <code>SKILL.md</code> 的文件夹：开头写名称与用途，正文是操作说明，还可以带脚本、模板和参考资料。AI 会在任务匹配时自动调用。MCP 解决「能不能连上外部服务」，Skill 解决「知道该怎么做」。</p>
+      </details>
+      <details>
+        <summary>我不会写代码，也能用吗？</summary>
+        <p>可以。把感兴趣的技能链接发给 AI，让它读 README 并帮你安装；也可以复制卡片上的安装命令，交给任意支持 <code>SKILL.md</code> 的客户端执行。装好后用日常语言描述任务即可。</p>
+      </details>
+      <details>
+        <summary>这些技能安全吗？</summary>
+        <p>本站只做索引，不做安全审计。技能可能执行代码、访问网络，作者更新后行为也可能改变。优先选官方团队维护的技能，安装前读一遍 <code>SKILL.md</code> 与脚本，不确定就跳过。</p>
+      </details>
+      <details>
+        <summary>为什么有的技能没有一键安装命令？</summary>
+        <p>安装命令需要知道技能所在仓库与目录，部分索引只提供来源页面。打开「查看来源」即可跳到原始仓库，按 README 手动下载或复制目录到 <code>~/.claude/skills/</code>。</p>
+      </details>
+      <details>
+        <summary>目录多久更新一次？会漏掉新技能吗？</summary>
+        <p>每天中午 12:00 自动拉取 VoltAgent 榜单、Anthropic 官方仓库，并补充人工检索到的新技能。新增条目会出现在「新技能速递」，完整历史可在下方更新记录里查看。</p>
+      </details>
+      <details>
+        <summary>我可以推荐一个技能吗？</summary>
+        <p>可以。到 GitHub 仓库提 Issue 或 PR，附上技能名称、来源链接、一句话用途和适用场景，审核后会合并进目录。</p>
+      </details>
+    </div>
+    <div class="share-box">
+      <div>
+        <h3>把 SkillHub 分享给同事</h3>
+        <p>一条链接，省掉他们在各个仓库里翻技能的时间。</p>
+      </div>
+      <button class="btn btn-primary" id="shareBtn" type="button">复制分享文案</button>
+    </div>
+  </section>
+
+  <section id="sources" class="section wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">SOURCES</p>
+        <h2>数据来源与延伸阅读</h2>
+        <p class="section-sub">本页目录整理自以下公开榜单与官方仓库，欢迎按图索骥。</p>
+      </div>
+    </div>
+    <div class="sources-grid">
+      <a class="source-card" href="https://github.com/VoltAgent/awesome-agent-skills" target="_blank" rel="noopener">
+        <span class="source-tag">榜单</span>
+        <h3>VoltAgent / awesome-agent-skills</h3>
+        <p>覆盖官方团队与社区的 1,800+ 技能，本页主要数据来源。</p>
+      </a>
+      <a class="source-card" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">
+        <span class="source-tag">官方</span>
+        <h3>anthropics/skills</h3>
+        <p>Anthropic 开源技能仓库：文档、设计、MCP、技能创建器。</p>
+      </a>
+      <a class="source-card" href="https://skills.sh" target="_blank" rel="noopener">
+        <span class="source-tag">CLI</span>
+        <h3>skills.sh</h3>
+        <p>技能搜索与安装命令行工具 <code>npx skills</code> 的官方入口。</p>
+      </a>
+      <a class="source-card" href="https://officialskills.sh" target="_blank" rel="noopener">
+        <span class="source-tag">索引</span>
+        <h3>officialskills.sh</h3>
+        <p>官方团队技能的浏览站，本页大量条目由此跳转。</p>
+      </a>
+      <a class="source-card" href="https://awesome-skills.com/" target="_blank" rel="noopener">
+        <span class="source-tag">榜单</span>
+        <h3>Awesome Claude Skills</h3>
+        <p>人工筛选的 Claude Code 技能、插件与 MCP 合集。</p>
+      </a>
+      <a class="source-card" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">
+        <span class="source-tag">方法论</span>
+        <h3>obra/superpowers</h3>
+        <p>把头脑风暴、写计划、执行与复盘串成完整工作流。</p>
+      </a>
+      <a class="source-card" href="https://www.claudecodeclub.ai/free-resources/1000-free-claude-skills" target="_blank" rel="noopener">
+        <span class="source-tag">导读</span>
+        <h3>Claude Code Club</h3>
+        <p>「1000+ 免费技能里先装哪 23 个」的精选清单来源。</p>
+      </a>
+      <a class="source-card" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">
+        <span class="source-tag">文档</span>
+        <h3>Agent Skills 官方文档</h3>
+        <p>SKILL.md 格式、触发机制与最佳实践说明。</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <span class="brand-text small">Skill<span>Hub</span></span>
+      <p>整合公开的 Agent Skills 资源，仅供学习与检索。各技能版权归原作者所有。</p>
+    </div>
+    <div class="footer-links">
+      <a href="#catalog">技能库</a>
+      <a href="#install">安装指南</a>
+      <a href="https://github.com/Tangjunli/Tangjunli" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="wrap footer-note">Built with vanilla HTML / CSS / JS · 数据更新于 <span id="updatedDate2">—</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

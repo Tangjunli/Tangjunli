@@ -1,0 +1,303 @@
+{
+  "updated": "2026-12-31",
+  "addedCount": 24,
+  "total": 1459,
+  "added": [
+    {
+      "id": "anthropics--academy-guide",
+      "name": "anthropics/academy-guide",
+      "skill": "academy-guide",
+      "owner": "anthropics",
+      "provider": "Anthropic",
+      "category": "ai",
+      "desc": "回答 Claude 产品使用类问题前，先停下并对照官方文档核对的官方引导技能。",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/academy-guide",
+      "featured": false
+    },
+    {
+      "id": "anthropics--claude-api",
+      "name": "anthropics/claude-api",
+      "skill": "claude-api",
+      "owner": "anthropics",
+      "provider": "Anthropic",
+      "category": "dev",
+      "desc": "Claude API 与官方 SDK 速查：模型 ID、定价、参数、流式、工具调用与 MCP。",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/claude-api",
+      "featured": false
+    },
+    {
+      "id": "anthropics--discernment-nudge",
+      "name": "anthropics/discernment-nudge",
+      "skill": "discernment-nudge",
+      "owner": "anthropics",
+      "provider": "Anthropic",
+      "category": "ai",
+      "desc": "在给出可执行的建议或草稿后，主动提醒用户核验关键假设与事实。",
+      "url": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
+      "featured": false
+    },
+    {
+      "id": "NVIDIA--cccl",
+      "name": "NVIDIA/cccl",
+      "skill": "cccl",
+      "owner": "NVIDIA",
+      "provider": "NVIDIA",
+      "category": "dev",
+      "desc": "官方 CUDA C++ 核心库（CCCL：Thrust/CUB/libcu++）内核编写、移植与调优指南。",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/cccl",
+      "featured": false
+    },
+    {
+      "id": "NVIDIA--nim-deploy",
+      "name": "NVIDIA/nim-deploy",
+      "skill": "nim-deploy",
+      "owner": "NVIDIA",
+      "provider": "NVIDIA",
+      "category": "infra",
+      "desc": "用 Docker、Helm 或 NIM Operator 在 GPU 主机和 Kubernetes 上部署运维 NVIDIA NIM 模型。",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/nim-deploy",
+      "featured": false
+    },
+    {
+      "id": "NVIDIA--trtllm-serve-config-guide",
+      "name": "NVIDIA/trtllm-serve-config-guide",
+      "skill": "trtllm-serve-config-guide",
+      "owner": "NVIDIA",
+      "provider": "NVIDIA",
+      "category": "infra",
+      "desc": "按延迟/吞吐目标生成有出处的 TensorRT-LLM trtllm-serve 服务配置 YAML。",
+      "url": "https://github.com/NVIDIA/skills/tree/main/skills/trtllm-serve-config-guide",
+      "featured": false
+    },
+    {
+      "id": "multica-ai--karpathy-guidelines",
+      "name": "multica-ai/karpathy-guidelines",
+      "skill": "karpathy-guidelines",
+      "owner": "multica-ai",
+      "provider": "Multica AI",
+      "category": "dev",
+      "desc": "以 Karpathy 工程原则约束编码行为：外科手术式修改、暴露假设、可验证的完成标准。",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills/tree/main/skills/karpathy-guidelines",
+      "featured": false
+    },
+    {
+      "id": "magichourhq--ai-video-generation",
+      "name": "magichourhq/ai-video-generation",
+      "skill": "ai-video-generation",
+      "owner": "magichourhq",
+      "provider": "Magic Hour",
+      "category": "media",
+      "desc": "调用 Magic Hour 生成成品级 AI 视频，含图像动效化与多镜头成片。",
+      "url": "https://github.com/magichourhq/skills/tree/main/skills/ai-video-generation",
+      "featured": false
+    },
+    {
+      "id": "magichourhq--ai-media-quality-review",
+      "name": "magichourhq/ai-media-quality-review",
+      "skill": "ai-media-quality-review",
+      "owner": "magichourhq",
+      "provider": "Magic Hour",
+      "category": "media",
+      "desc": "交付前用确定性元数据与抽检清单审查 AI 生成的图像、视频与音频质量。",
+      "url": "https://github.com/magichourhq/skills/tree/main/skills/ai-media-quality-review",
+      "featured": false
+    },
+    {
+      "id": "EverMind-AI--everos-memory",
+      "name": "EverMind-AI/everos-memory",
+      "skill": "everos-memory",
+      "owner": "EverMind-AI",
+      "provider": "EverMind AI",
+      "category": "ai",
+      "desc": "本地优先的 Markdown 长期记忆：经 MCP 记住偏好与决策，可列出与遗忘。",
+      "url": "https://github.com/EverMind-AI/EverOS/tree/main/skills/everos-memory",
+      "featured": false
+    },
+    {
+      "id": "mem9-ai--drive9",
+      "name": "mem9-ai/drive9",
+      "skill": "drive9",
+      "owner": "mem9-ai",
+      "provider": "Mem9",
+      "category": "data",
+      "desc": "基于 TiDB Cloud 的代理持久文件系统：存储、挂载并语义检索代理文件。",
+      "url": "https://github.com/mem9-ai/drive9/tree/main/skills/drive9",
+      "featured": false
+    },
+    {
+      "id": "yusufkaraaslan--skill-seekers",
+      "name": "yusufkaraaslan/skill-seekers",
+      "skill": "skill-seekers",
+      "owner": "yusufkaraaslan",
+      "provider": "社区",
+      "category": "automation",
+      "desc": "把本地文档、网站与 GitHub 仓库自动转换成可安装验证的 Agent 技能。",
+      "url": "https://github.com/yusufkaraaslan/Skill_Seekers/tree/main/skills/skill-seekers",
+      "featured": false
+    },
+    {
+      "id": "nishkarsh-shah--prompt-master",
+      "name": "nishkarsh-shah/prompt-master",
+      "skill": "prompt-master",
+      "owner": "nishkarsh-shah",
+      "provider": "社区",
+      "category": "ai",
+      "desc": "输入 pm:/ep: 前缀即可打磨粗糙提示词，并推荐合适的 Claude 模型与投入档位。",
+      "url": "https://github.com/nishkarsh-shah/prompt-master/tree/main/claude/plugin/skills/prompt-master",
+      "featured": false
+    },
+    {
+      "id": "JimmyLv--bibi",
+      "name": "JimmyLv/bibi",
+      "skill": "bibi",
+      "owner": "JimmyLv",
+      "provider": "社区",
+      "category": "media",
+      "desc": "调用 BibiGPT 总结 YouTube、B 站与播客视频，生成带时间戳的笔记。",
+      "url": "https://github.com/JimmyLv/bibigpt-skill/tree/main/skills/bibi",
+      "featured": false
+    },
+    {
+      "id": "saorsa-labs--x0x",
+      "name": "saorsa-labs/x0x",
+      "skill": "x0x",
+      "owner": "saorsa-labs",
+      "provider": "社区",
+      "category": "infra",
+      "desc": "为 AI 代理提供安全的点对点组网：八卦广播、私信、CRDT 与加密群聊。",
+      "url": "https://github.com/saorsa-labs/x0x",
+      "featured": false
+    },
+    {
+      "id": "hyhmrright--brooks-review",
+      "name": "hyhmrright/brooks-review",
+      "skill": "brooks-review",
+      "owner": "hyhmrright",
+      "provider": "社区",
+      "category": "test",
+      "desc": "借鉴 14 本经典软件工程著作的架构原则审查 PR、diff 与函数设计。",
+      "url": "https://github.com/hyhmrright/brooks-lint/tree/main/skills/brooks-review",
+      "featured": false
+    },
+    {
+      "id": "pnetcloud--plex",
+      "name": "pnetcloud/plex",
+      "skill": "plex",
+      "owner": "pnetcloud",
+      "provider": "社区",
+      "category": "dev",
+      "desc": "在 Codex、Claude Code 与 Antigravity 间编排多个编码代理：分派角色、下发有界任务并验收。",
+      "url": "https://github.com/pnetcloud/plex-ai/tree/main/skills/plex",
+      "featured": false
+    },
+    {
+      "id": "memorax-ai--memorax-work",
+      "name": "memorax-ai/memorax-work",
+      "skill": "memorax-work",
+      "owner": "memorax-ai",
+      "provider": "社区",
+      "category": "dev",
+      "desc": "按需保存项目决策并召回既往工程知识，需配合 MemoraX Code CLI。",
+      "url": "https://github.com/memorax-ai/memorax-code/tree/main/skills/memorax-work",
+      "featured": false
+    },
+    {
+      "id": "398894496-arch--krouter",
+      "name": "398894496-arch/krouter",
+      "skill": "krouter",
+      "owner": "398894496-arch",
+      "provider": "社区",
+      "category": "ai",
+      "desc": "在本地纯 Markdown/Obsidian 仓库中用确定性检索为任务匹配最小证据集，拒绝无出处回答。",
+      "url": "https://github.com/398894496-arch/KRouter/tree/main/skill/krouter",
+      "featured": false
+    },
+    {
+      "id": "Dsadd4--agent-figure-gallery",
+      "name": "Dsadd4/agent-figure-gallery",
+      "skill": "agent-figure-gallery",
+      "owner": "Dsadd4",
+      "provider": "社区",
+      "category": "research",
+      "desc": "自进化的科研绘图审美记忆与参考图库，让图表美学持续改进。",
+      "url": "https://github.com/Dsadd4/AgentFigureGallery/tree/main/skills/agent-figure-gallery",
+      "featured": false
+    },
+    {
+      "id": "kiselas--motion-kit",
+      "name": "kiselas/motion-kit",
+      "skill": "motion-kit",
+      "owner": "kiselas",
+      "provider": "社区",
+      "category": "media",
+      "desc": "用代码逐帧绘制影片、讲解与竖屏短片并渲染成 MP4。",
+      "url": "https://github.com/kiselas/every-frame-is-code",
+      "featured": false
+    },
+    {
+      "id": "KINGSTON-115--pid-tuning",
+      "name": "KINGSTON-115/pid-tuning",
+      "skill": "pid-tuning",
+      "owner": "KINGSTON-115",
+      "provider": "社区",
+      "category": "dev",
+      "desc": "用响应日志与有界实验整定、诊断 PID 反馈控制器并给出有依据的增益建议。",
+      "url": "https://github.com/KINGSTON-115/llm-pid-tuner/tree/main/skills/pid-tuning",
+      "featured": false
+    },
+    {
+      "id": "jpoindexter--adversarial-verify",
+      "name": "jpoindexter/adversarial-verify",
+      "skill": "adversarial-verify",
+      "owner": "jpoindexter",
+      "provider": "社区",
+      "category": "test",
+      "desc": "把 diff 或结论交给“怀疑者”代理反驳，只保留能用 file:line 证据站得住的发现。",
+      "url": "https://github.com/jpoindexter/ai-agent-skills/tree/main/adversarial-verify",
+      "featured": false
+    },
+    {
+      "id": "jpoindexter--keep-green",
+      "name": "jpoindexter/keep-green",
+      "skill": "keep-green",
+      "owner": "jpoindexter",
+      "provider": "社区",
+      "category": "test",
+      "desc": "在当前分支跑类型检查、测试与构建，自动修复并提交，保持仓库常绿。",
+      "url": "https://github.com/jpoindexter/ai-agent-skills/tree/main/keep-green",
+      "featured": false
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-31",
+      "added": 24,
+      "names": [
+        "anthropics/academy-guide",
+        "anthropics/claude-api",
+        "anthropics/discernment-nudge",
+        "NVIDIA/cccl",
+        "NVIDIA/nim-deploy",
+        "NVIDIA/trtllm-serve-config-guide",
+        "multica-ai/karpathy-guidelines",
+        "magichourhq/ai-video-generation",
+        "magichourhq/ai-media-quality-review",
+        "EverMind-AI/everos-memory",
+        "mem9-ai/drive9",
+        "yusufkaraaslan/skill-seekers",
+        "nishkarsh-shah/prompt-master",
+        "JimmyLv/bibi",
+        "saorsa-labs/x0x",
+        "hyhmrright/brooks-review",
+        "pnetcloud/plex",
+        "memorax-ai/memorax-work",
+        "398894496-arch/krouter",
+        "Dsadd4/agent-figure-gallery",
+        "kiselas/motion-kit",
+        "KINGSTON-115/pid-tuning",
+        "jpoindexter/adversarial-verify",
+        "jpoindexter/keep-green"
+      ]
+    }
+  ]
+}
