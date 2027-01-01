@@ -139,7 +139,7 @@ async function openInstall(skillId) {
   let status = '';
   if (skill.install) {
     const meta =
-      verified && verified.ok
+      verified && verified.ok && verified.via === 'api'
         ? `${esc(verified.fullName)} · ★ ${fmtStars(verified.stars)} · 最近推送 ${esc(verified.pushedAt)}`
         : '安装命令由站点精选收录，本次在线校验未取到仓库信息。';
     status = `<div class="install-status ok">
